@@ -1,0 +1,234 @@
+/* ─── Terminal Minimal — Popup ──────────────────────────── */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 360px;
+  font-family: 'Segoe UI', 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+  background: #0A0A0A;
+  color: #FAFAFA;
+  font-size: 13px;
+}
+
+/* ─── Header ─── */
+header {
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.prompt {
+  color: #10B981;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+/* ─── Main ─── */
+main {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: 11px;
+  color: #6B7280;
+}
+
+/* ─── Detected Tab ─── */
+.detected {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #1F1F1F;
+  border: 1px solid #2a2a2a;
+  border-radius: 0;
+}
+
+.badge {
+  font-size: 11px;
+  color: #10B981;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.url {
+  font-size: 11px;
+  color: #6B7280;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge.unsupported {
+  color: #F59E0B;
+}
+
+/* ─── Form ─── */
+.form-row {
+  display: flex;
+  gap: 8px;
+}
+
+#tags-input {
+  width: 100%;
+  padding: 8px 12px;
+  background: transparent;
+  border: 1px solid #2a2a2a;
+  border-radius: 0;
+  color: #FAFAFA;
+  font-size: 12px;
+  font-family: inherit;
+}
+
+#tags-input:focus {
+  outline: none;
+  border-color: #10B981;
+}
+
+#tags-input::placeholder {
+  color: #4B5563;
+}
+
+.archive-btn {
+  width: 100%;
+  padding: 10px;
+  background: #10B981;
+  color: #0A0A0A;
+  border: none;
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.archive-btn:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.archive-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.archive-btn.loading {
+  background: #F59E0B;
+  color: #0A0A0A;
+}
+
+.archive-btn.success {
+  background: #10B981;
+}
+
+.archive-btn.error {
+  background: #EF4444;
+  color: #FAFAFA;
+}
+
+/* ─── Status ─── */
+.status {
+  padding: 8px 12px;
+  font-size: 12px;
+  border: 1px solid #2a2a2a;
+}
+
+.status.success {
+  color: #10B981;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.status.error {
+  color: #EF4444;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* ─── Recent List ─── */
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.recent-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid #2a2a2a;
+  text-decoration: none;
+  color: #FAFAFA;
+  transition: border-color 0.15s;
+}
+
+.recent-item:hover {
+  border-color: #10B981;
+}
+
+.recent-platform {
+  font-size: 10px;
+  color: #6B7280;
+  flex-shrink: 0;
+}
+
+.recent-title {
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─── Footer ─── */
+footer {
+  padding: 12px 20px;
+  border-top: 1px solid #2a2a2a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-link {
+  font-size: 11px;
+  color: #10B981;
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  opacity: 0.7;
+}
+
+.shortcut {
+  font-size: 10px;
+  color: #4B5563;
+  padding: 2px 6px;
+  border: 1px solid #2a2a2a;
+}
+
+/* ─── Utils ─── */
+.hidden {
+  display: none !important;
+}

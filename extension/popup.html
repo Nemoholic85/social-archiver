@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=380" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>social_archiver</title>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <span class="prompt">&gt;</span>
+        <span class="title">social_archiver</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- Current Tab -->
+      <section id="current-tab" class="section">
+        <p class="label">// current tab</p>
+        <div class="detected">
+          <span id="platform-badge" class="badge"></span>
+          <span id="tab-url" class="url"></span>
+        </div>
+      </section>
+
+      <!-- Archive Form -->
+      <section class="section">
+        <div class="form-row">
+          <input
+            type="text"
+            id="tags-input"
+            placeholder="tags: ai, dev (comma separated)"
+          />
+        </div>
+        <button id="archive-btn" class="archive-btn">$ archive</button>
+      </section>
+
+      <!-- Status -->
+      <div id="status" class="status hidden"></div>
+
+      <!-- Recent -->
+      <section id="recent-section" class="section hidden">
+        <p class="label">// recent archives</p>
+        <div id="recent-list" class="recent-list"></div>
+      </section>
+    </main>
+
+    <footer>
+      <a href="http://localhost:3000" target="_blank" class="footer-link"
+        >open dashboard →</a
+      >
+      <span class="shortcut">ctrl+shift+s</span>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

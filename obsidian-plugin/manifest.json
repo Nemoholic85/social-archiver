@@ -1,0 +1,9 @@
+{
+  "id": "social-archiver-sync",
+  "name": "Social Archiver Sync",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "Sync your social media archives to Obsidian as Markdown notes",
+  "author": "social_archiver",
+  "isDesktopOnly": false
+}

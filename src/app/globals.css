@@ -1,1 +1,94 @@
 @import "tailwindcss";
+@import "./components.css";
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+}
+
+:root {
+  /* ─── Terminal Minimal Color System ─── */
+  --bg-page: #0A0A0A;
+  --bg-surface: #0F0F0F;
+  --bg-active: #1F1F1F;
+  --bg-transparent: transparent;
+
+  --text-primary: #FAFAFA;
+  --text-emphasis: #FFFFFF;
+  --text-secondary: #6B7280;
+  --text-tertiary: #4B5563;
+
+  --accent-green: #10B981;
+  --accent-amber: #F59E0B;
+  --accent-cyan: #06B6D4;
+  --accent-neutral: #6B7280;
+  --border: #2a2a2a;
+
+  --accent-green-bg: rgba(16, 185, 129, 0.1);
+  --accent-amber-bg: rgba(245, 158, 11, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); }
+::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }
+
+::selection {
+  background: var(--accent-green);
+  color: var(--bg-page);
+}
+
+:focus-visible {
+  outline: 1px solid var(--accent-green);
+  outline-offset: 1px;
+}
+
+/* ─── Animations ─── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.35s ease-out forwards;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-page) 25%, var(--bg-active) 50%, var(--bg-page) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
